@@ -1,0 +1,380 @@
+Yap Fighter: game specification
+Version 8 · 25 December 2026 · Replaces every earlier version of the script
+This file describes the whole game. It is written so that a person or an AI model can build the game from it without any other document except the photos.
+1. How to read this file
+--- TABLE ---
+Label | Meaning
+DECIDED | Chosen by the author of the game. Build it exactly like this.
+DEFAULT | A proposal the author has not confirmed. Build it like this, but keep it easy to change.
+OPEN | Missing. Use the temporary solution written next to it, and do not invent the rest.
+--- END TABLE ---
+If a fighter’s entry (section 6) says something different from a general rule (section 5), the fighter’s entry wins.
+Text in capital letters inside “quotes” appears on the screen exactly as written.
+Time is counted in ticks. The game runs at 60 ticks per second. Distances are in pixels (px) of a 640 × 360 screen.
+Damage values are before strength is applied (see 5.1).
+2. The game
+--- TABLE ---
+Topic | Description | Status
+Type | 2D pixel-art fighting game, one against one, in the style of Street Fighter | DECIDED
+Tone | Private satire. The fighters are caricatures of a group of friends, and nothing in it describes the real people | DECIDED
+Platform | Windows PC, played locally. No online play | DECIDED
+Players | 2 players on the same PC, or 1 player against the computer (easy, normal, hard) | DECIDED
+Input | 2 PS5 controllers, or the keyboard | DECIDED
+Fighters | 10 (section 6) | DECIDED
+Arenas | 2 (section 8) | DECIDED
+Match | First to win 2 rounds. A round lasts 60 seconds. If time runs out, the fighter with the higher share of health left wins the round | DEFAULT
+Picture size | 640 × 360 screen, scaled up without blur. Each fighter frame is 128 × 128 px | DEFAULT
+Language | English, with some Italian words such as SUCA | DEFAULT
+Violence | Cartoon style. Hits make sparks, no blood | DEFAULT
+--- END TABLE ---
+Order of the screens
+Intro page: game logo, then the choice between 1 player and 2 players.
+Character selection: for each fighter show the portrait, name, title, description and the four stats as bars.
+Arena selection.
+Versus screen: both fighters and the quote for that pair (section 7).
+Fight.
+Winner screen: rematch, or back to character selection.
+Both players can pick the same fighter. The second one then uses different clothes colors.
+3. Controls
+--- TABLE ---
+Action | PS5 controller | Player 1 key | Player 2 key | Status
+Move left / right | D-pad or left stick | A / D | ← / → | DECIDED
+Jump | Up | W | ↑ | DECIDED
+Crouch | Down | S | ↓ | DECIDED
+Normal attack | Square | F | I | DECIDED
+Heavy attack | Circle | T | U | Controller DECIDED, keys DEFAULT
+Super | Triangle | R | L | Controller DECIDED, keys DEFAULT
+Throwable | Cross | H | P | DECIDED
+Block | R1 or L1 | G | O | Keys DECIDED, controller DEFAULT
+Pause | Options | Esc | Esc | DEFAULT
+--- END TABLE ---
+Holding up or down while pressing normal attack, heavy attack or block chooses the height: up is high, down is low, neither is middle. Holding the attack button does not charge anything.
+4. The four moves
+--- TABLE ---
+Move | Same for everyone? | What it is
+Normal attack | Same rules, own stats | Quick hit. High, middle or low.
+Heavy attack | Same rules, own stats, own look | Slow, strong hit. High, middle or low. The object or gesture is different for each fighter, but reach and timing are the same.
+Throwable | Different for each fighter | Costs stamina. The fighter shouts a line.
+Super | Different for each fighter | Needs a full super bar. The fighter shouts a line.
+--- END TABLE ---
+5. Rules and numbers
+All numbers in this section and in the fighter entries are DEFAULT. They were tested together (section 10), so change them in small steps.
+5.1 Stats
+Each fighter has four stats from 1 to 10 that add up to 20.
+--- TABLE ---
+Stat | What it changes | Formula
+Health (HP) | Damage a fighter can take in a round | 760 + 48 × HP
+Strength (STR) | Multiplies the damage of normal and heavy attacks, throwables and supers | 0.78 + 0.044 × STR
+Dexterity (DEX) | Walking speed in px per tick | 1.45 + 0.13 × DEX
+ | Multiplies the length of attacks and throws (lower is faster) | 1.25 − 0.045 × DEX
+Stamina (STA) | Size of the stamina bar | 70 + 8 × STA
+ | Stamina recovered per tick | 0.3 + 0.045 × STA
+--- END TABLE ---
+Walking backwards is 0.82 times the walking speed. Stamina starts to recover 24 ticks after it was last spent, and does not recover while blocking or preparing an attack.
+5.2 Normal and heavy attacks
+--- TABLE ---
+Attack | Damage | Start-up | Active | Recovery | Stamina
+Normal, middle | 78 | 8 ticks | 4 ticks | 13 ticks | 6
+Normal, low | 80 | 10 ticks | 4 ticks | 17 ticks | 6
+Normal, high | 96 | 10 ticks | 5 ticks | 19 ticks | 6
+Heavy, any height | 140 | normal + 10 | as normal | normal + 8 | 16
+Kick in the air | 74 | 4 ticks | 12 ticks | until landing | 0
+--- END TABLE ---
+A crouching fighter avoids high attacks. A jumping fighter avoids low attacks.
+Hits that follow each other quickly get weaker: each one does 0.85 times the previous one. The fourth hit in a row knocks down.
+A fighter on the floor cannot be hit.
+5.3 Blocking
+Blocking at the right height stops all the damage. It costs the blocker 8 + 0.13 × damage in stamina.
+Blocking at the wrong height lets half of the damage through.
+Any block height stops a throwable.
+If the blocker’s stamina reaches 0, the guard breaks and they are dizzy for 58 ticks.
+5.4 Throwables
+The object leaves the hand after 14 ticks and the fighter can act again after 34 ticks. Both are multiplied by the DEX formula in 5.1.
+If the fighter does not have enough stamina, nothing is thrown.
+Chest height means 55 to 71 px above the floor: crouch, jump or block. Floor means 0 to 24 px above the floor: jump or block.
+Two throwables that touch destroy each other.
+5.5 Super bar
+Every fighter has a super bar under the stamina bar. It is empty at the start of each round.
+It fills by itself in 40 s (1/2400 per tick). Damage dealt adds damage ÷ 1500. Damage taken adds damage ÷ 1200.
+With a full bar, pressing super starts a preparation of 30 ticks. If the fighter is hit during it, the super is cancelled and the bar stays full.
+After the preparation the bar goes to 0 and the super happens. It costs no extra stamina.
+While a boost is active the bar stays at 0, except for Pietro.
+A super of the type “Attack” is a middle attack unless its entry says something else, and can be blocked. A super of the type “Boost” cannot be blocked.
+“Faster” and “slower” change walking speed and the speed of all attacks and throws.
+6. The ten fighters
+--- TABLE ---
+Fighter | Title | HP | STR | DEX | STA
+ALLE | The Sexuologist | 5 | 6 | 5 | 4
+GERE | The Technomancer | 4 | 5 | 5 | 6
+GABRI | The Trading Schizo | 3 | 7 | 5 | 5
+NICK | The Hustler | 4 | 3 | 7 | 6
+ANDRE | The Photographer | 5 | 5 | 6 | 4
+THE MYSTERIOUS ONE | None. Show only the name | 5 | 4 | 6 | 5
+ALE | The Leninist (with a PS5) | 6 | 5 | 5 | 4
+MATTE | The Enlightened | 6 | 8 | 3 | 3
+PIETRO | The Raw Dogger | 8 | 6 | 5 | 1
+TOMMI | The Collector | 5 | 4 | 6 | 5
+--- END TABLE ---
+Names, titles, descriptions, throwables, supers and lines are DECIDED. Stats and numbers are DEFAULT. The normal attack is a punch or kick for everyone (DEFAULT).
+6.1 ALLE
+--- TABLE ---
+Field | Value | Status
+File id | alle | DECIDED
+Title | The Sexuologist | DECIDED
+Description on screen | The wokest motherfucker, always ranting about politically correct even if he secretly votes for Vannacci. Loves sex toys and is not too scared to use a dildo, not even in combat. | DECIDED
+Stats | HP 5, STR 6, DEX 5, STA 4 | DEFAULT
+Look | From the photos | OPEN
+Drawing rules | The worm must clearly be a toy worm: goofy face, body rings, bendy. Penny’s look comes from her photos. | DECIDED
+Heavy attack | Hits with a kitchen blade. | DECIDED
+Throwable | Penny, his dog. She runs along the floor towards the enemy. | DECIDED
+Throwable numbers | Damage 46. Speed 5.4 px per tick. Stamina 20. Path: floor. Only 1 in the air at a time. | DEFAULT
+Throwable line | “GO PENNY!” | DECIDED
+Super | Draws a giant pink rubber worm and fights with it for a short time. | DECIDED
+Super numbers | Boost, 6 s. His normal and heavy attacks do 1.4 times the damage and reach 26 px further. No damage by itself. | DEFAULT
+Super line | “SUCA!” | DECIDED
+--- END TABLE ---
+6.2 GERE
+--- TABLE ---
+Field | Value | Status
+File id | gere | DECIDED
+Title | The Technomancer | DECIDED
+Description on screen | Knows something about everything and fights too fast to follow. Talks only to AIs, the few beings that can keep up with him. Beat him if you can, or at least find him a girlfriend. | DECIDED
+Stats | HP 4, STR 5, DEX 5, STA 6 | DEFAULT
+Look | From the photos | OPEN
+Heavy attack | Smacks with a computer keyboard. | DEFAULT
+Throwable | A Claude Code companion: a small robot that crawls towards the enemy and jumps at them. | DECIDED
+Throwable numbers | Damage 60. Speed 3.2 px per tick. Stamina 27. Path: floor. In the last 60 px before the enemy it jumps, up to 70 px high. At most 2 of his in the air. | DEFAULT
+Throwable line | “GO, LITTLE GUY!” | DECIDED
+Super | Summons his racing bike and dashes forward. | DECIDED
+Super numbers | Attack. He rides 160 px forward and hits 3 times, 80 damage each. These hits do not get weaker. The third hit knocks down. An enemy throwable that touches him stops the bike. | DEFAULT
+Super line | “ON YOUR LEFT!” | DECIDED
+--- END TABLE ---
+6.3 GABRI
+--- TABLE ---
+Field | Value | Status
+File id | gabri | DECIDED
+Title | The Trading Schizo | DECIDED
+Description on screen | Well known for his anger issues, and finally this is a place where they are useful. The trading algorithm melted his brain, but he quit all the substances, is at his best and ready to fight. | DECIDED
+Stats | HP 3, STR 7, DEX 5, STA 5 | DEFAULT
+Look | From the photos | OPEN
+Heavy attack | Slams with his closed laptop. | DEFAULT
+Throwable | Bundles of banknotes. They burst into loose notes on a hit, only for show. | DECIDED
+Throwable numbers | Damage 45. Speed 5 px per tick. Stamina 22. Path: chest height. At most 2 of his in the air. | DEFAULT
+Throwable line | “KEEP THE CHANGE!” | DECIDED
+Super | Opens the laptop. Trading charts shoot out of it and hit like lightning. | DECIDED
+Super numbers | Attack. 3 bolts fall from above, 60, 130 and 200 px in front of him, 8 ticks apart. 255 damage, and the enemy can be hit only once. Knocks down. Counts as a high attack. Gabri cannot move until the last bolt has landed. | DEFAULT
+Super line | “TIME TO SELL!” | DECIDED
+--- END TABLE ---
+6.4 NICK
+--- TABLE ---
+Field | Value | Status
+File id | nick | DECIDED
+Title | The Hustler | DECIDED
+Description on screen | Also known as the Phasing Ghost or Snickity Snick, he is the mortal enemy of the mystery figure. Has survived multiple Article 75s and, you know, what doesn’t kill you makes you stronger. | DECIDED
+Stats | HP 4, STR 3, DEX 7, STA 6 | DEFAULT
+Look | From the photos | OPEN
+Drawing rules | During the dash he is half transparent. | DEFAULT
+Heavy attack | Hits with a giant joint. | DECIDED
+Throwable | Belts of different colors. The color changes at every throw, only for show. | DECIDED
+Throwable numbers | Damage 36. Speed 5.6 px per tick. Stamina 18. Path: chest height. At most 2 of his in the air. | DEFAULT
+Throwable line | “BELT UP!” | DECIDED
+Super | Dashes forward like a ghost (“phasing”), lands a heavy punch at the end and stays faster for a short time. | DECIDED
+Super numbers | Attack, then boost. He dashes 110 px and throwables pass through him during the dash. The punch does 225 damage and knocks down. Then he is 1.3 times faster for 5 s, even if the punch misses. | DEFAULT
+Super line | “SNICKITY SNICK!” | DECIDED
+--- END TABLE ---
+6.5 ANDRE
+--- TABLE ---
+Field | Value | Status
+File id | andre | DECIDED
+Title | The Photographer | DECIDED
+Description on screen | Loves trams, trains, planes, cameras and drones. Loves girls too, but they scare him. They call him Pinocchio: he just found his feelings, and his fists run faster than any express. | DECIDED
+Stats | HP 5, STR 5, DEX 6, STA 4 | DEFAULT
+Look | From the photos | OPEN
+Heavy attack | Swings his camera tripod. | DEFAULT
+Throwable | A drone that flies towards the enemy. | DECIDED
+Throwable numbers | Damage 88. Speed 2.6 px per tick. Stamina 36. Path: chest height, in a straight line. It is the slowest, most expensive and strongest throwable of all. Only 1 in the air at a time. | DEFAULT
+Throwable line | “WATCH OUT!” | DECIDED
+Super | Uses his camera and stuns the enemy with the flash. | DECIDED
+Super numbers | Attack. Reaches 50 px further than a normal attack. 150 damage and a stun of 45 ticks (0.75 s). No knockdown. If the enemy blocks it, there is no stun. | DEFAULT
+Super line | “SAY CHEESE!” | DECIDED
+--- END TABLE ---
+6.6 THE MYSTERIOUS ONE
+--- TABLE ---
+Field | Value | Status
+File id | mysterious | DECIDED
+Title | None. Show only the name | DECIDED
+Description on screen | Conceals his mysterious identity to avoid AIs gathering his data. The hustler already gave everything to them, including bank coordinates and birth certificate. He is secretly Juan. | DECIDED
+Stats | HP 5, STR 4, DEX 6, STA 5 | DEFAULT
+Look | From the photos | OPEN
+Drawing rules | His face stays hidden (hood, cap or sunglasses). Only the description gives the joke away, on purpose. | DEFAULT
+Heavy attack | Hits with a protest sign. | DECIDED
+Throwable | A burning cigarette and an empty spirits bottle, one after the other. | DECIDED
+Throwable numbers | Stamina 18. Path: chest height. The first throw of a round is the cigarette (30 damage, 5.6 px per tick), the next is the bottle (42 damage, 3.8 px per tick), and so on. Both cost the same. At most 2 of his in the air. | DEFAULT
+Throwable line | “I QUIT IT!” | DECIDED
+Super | Draws a cleaner spray and shoots a heavy beam of sanitizer. | DECIDED
+Super numbers | Attack. A straight beam at chest height that reaches 260 px further than a normal attack. 265 damage, one hit, knocks down. Crouching avoids it. | DEFAULT
+Super line | “SANITIZED!” | DECIDED
+--- END TABLE ---
+6.7 ALE
+--- TABLE ---
+Field | Value | Status
+File id | ale | DECIDED
+Title | The Leninist (with a PS5) | DECIDED
+Description on screen | Raised by a diplomat and a communist in theory. Has a house in Saline, orders in, dodges people and openly hates the Patatines. Starts every fight like a videogame: never finished one. | DECIDED
+Stats | HP 6, STR 5, DEX 5, STA 4 | DEFAULT
+Look | From the photos | OPEN
+Drawing rules | While the boost lasts, his skin looks dry and wrinkled. | DEFAULT
+Heavy attack | Hits with a very thick book by Lenin. | DEFAULT
+Throwable | A red sickle and a red hammer, one after the other, like the Soviet ones. | DECIDED
+Throwable numbers | Stamina 24. Path: chest height, spinning. The first throw of a round is the sickle (50 damage, 5.2 px per tick), the next is the hammer (62 damage, 4 px per tick), and so on. Both cost the same. At most 2 of his in the air. | DEFAULT
+Throwable line | “RED RISE!” | DECIDED
+Super | Sits in an armchair and quickly dries up in the sun. Dried up, he is slower, but attack and defense both go up a little. | DECIDED
+Super numbers | Boost, 8 s. His normal and heavy attacks do 1.25 times the damage. He takes 0.75 times the damage and moves at 0.85 times the speed. No damage by itself. | DEFAULT
+Super line | “HEAT? NO PROBLEM!” | DECIDED
+--- END TABLE ---
+6.8 MATTE
+--- TABLE ---
+Field | Value | Status
+File id | matte | DECIDED
+Title | The Enlightened | DECIDED
+Description on screen | The twin who left. A master’s in physics, and every punch is a lesson in gravity. He fights as he loves: a new one in every country. Between rounds he only talks about masturbation. | DECIDED
+Stats | HP 6, STR 8, DEX 3, STA 3 | DEFAULT
+Look | From the photos | OPEN
+Drawing rules | Twin brother of Pietro: same face and same body, different clothes. While the boost lasts, his colors change every few frames. | DECIDED
+Heavy attack | A slow, calm palm strike. | DEFAULT
+Throwable | Physics books (the science, not physical education). | DECIDED
+Throwable numbers | Damage 32. Speed 5 px per tick. Stamina 16. Path: chest height. At most 2 of his in the air. | DEFAULT
+Throwable line | “LEARN!” | DECIDED
+Super | Takes a couple of drops from a small bottle and flashes in psychedelic colors, like a star power-up. | DECIDED
+Super numbers | Boost, 5.5 s. His normal and heavy attacks do 1.3 times the damage and he is 1.3 times faster. No damage by itself. | DEFAULT
+Super line | “I HEAR COLORS!” | DECIDED
+--- END TABLE ---
+6.9 PIETRO
+--- TABLE ---
+Field | Value | Status
+File id | pietro | DECIDED
+Title | The Raw Dogger | DECIDED
+Description on screen | The twin who settled. College of Europe, and every punch is approved by the Commission. He fights as he loves: one target, for years. Between rounds he only talks about masturbation. | DECIDED
+Stats | HP 8, STR 6, DEX 5, STA 1 | DEFAULT
+Look | From the photos | OPEN
+Drawing rules | Twin brother of Matte: same face and same body, different clothes. | DECIDED
+Heavy attack | A headbutt. | DEFAULT
+Throwable | Mozzarellas. | DECIDED
+Throwable numbers | Damage 84. Speed 3.6 px per tick. Stamina 30. Path: chest height. At most 2 of his in the air. | DEFAULT
+Throwable line | “STILL FRESH!” | DECIDED
+Super | Eats a mozzarella. For a short to medium time he has unlimited stamina and his super recharges faster. | DECIDED
+Super numbers | Boost, 10 s. His stamina stays full. His super bar keeps filling during the boost: at double speed for hits landed and taken, and at double speed with time. No damage by itself. | DEFAULT
+Super line | “THE LUNCH!” | DECIDED
+--- END TABLE ---
+6.10 TOMMI
+--- TABLE ---
+Field | Value | Status
+File id | tommi | DECIDED
+Title | The Collector | DECIDED
+Description on screen | Always up for collecting historical heirlooms. He keeps saying it is just an interest. Has been spotted in full SS suit, marching around the house with a stretched arm. | DECIDED
+Stats | HP 5, STR 4, DEX 6, STA 5 | DEFAULT
+Look | From the photos | OPEN
+Drawing rules | Plain grey coat and plain helmet. No Nazi symbols and no salute anywhere in the pictures. The joke stays in the text. | DEFAULT
+Heavy attack | Hits with a framed painting. | DECIDED
+Throwable | Draws an MP 40 and shoots three bullets. | DECIDED
+Throwable numbers | Damage 3 × 24. Speed 6 px per tick. Stamina 26. Path: chest height. One throw shoots 3 bullets, 22 px apart, 24 damage each. The stamina is paid once. No new burst until all 3 bullets are gone. | DEFAULT
+Throwable line | “IT IS VINTAGE!” | DECIDED
+Super | Puts on a German WW2 coat and helmet. Only his defense goes up, for a short time. | DECIDED
+Super numbers | Boost, 7 s. He takes 0.45 times the damage. His own damage and speed stay the same. No damage by itself. | DEFAULT
+Super line | “JUST AN INTEREST!” | DECIDED
+--- END TABLE ---
+Temporary solution for the looks: until the photos arrive, use simple stand-in fighters, each with its own main color.
+7. Versus quotes
+One quote appears on the versus screen for each pair. The order of the two fighters does not matter. All quotes are DEFAULT. If both players pick the same fighter, show “There can be only one.”
+--- TABLE ---
+Fighter A | Fighter B | Quote
+ALLE | GERE | The chatbot apologized to Alle. Gere wants it to take that back.
+ALLE | GABRI | Gabri bet money against Alle’s favorite cause. And won.
+ALLE | NICK | Nick sold Alle an ethical belt. It was not ethical.
+ALLE | ANDRE | Andre has a photo of Alle at the polling station.
+ALLE | THE MYSTERIOUS ONE | Alle asked for pronouns. The mysterious one does not share data.
+ALLE | ALE | One letter apart, two revolutions apart. And the mail keeps getting mixed up.
+ALLE | MATTE | Matte is above all labels. Alle has a label for that.
+ALLE | PIETRO | Alle gave a speech about protection. Pietro was not listening.
+ALLE | TOMMI | Alle opened the wrong wardrobe at Tommi’s place.
+GERE | GABRI | Gabri’s trading bot ate all of Gere’s tokens.
+GERE | NICK | Nick resold Gere’s login to the whole bar.
+GERE | ANDRE | Gere made the photo with AI. Andre counted six fingers.
+GERE | THE MYSTERIOUS ONE | Gere’s AI knows who the mysterious one is. It must be stopped.
+GERE | ALE | Ale wants the tokens to belong to the people. Gere has just run out.
+GERE | MATTE | Matte says the answer is within. Gere already asked Claude.
+GERE | PIETRO | Pietro wants to regulate AI from Brussels. Gere takes it personally.
+GERE | TOMMI | Gere’s AI checked Tommi’s antiques. It had a few questions.
+GABRI | NICK | Gabri put everything on belts. The belt market crashed.
+GABRI | ANDRE | Andre photographed Gabri’s portfolio. It was a horror shoot.
+GABRI | THE MYSTERIOUS ONE | Gabri lit a cigar with a banknote. The mysterious one had just quit.
+GABRI | ALE | Gabri bought shares in the revolution. Ale is furious.
+GABRI | MATTE | Matte says money is an illusion. Gabri’s account agrees.
+GABRI | PIETRO | Gabri breaks the rules. Pietro writes them in Brussels.
+GABRI | TOMMI | Gabri says old medals will go up. Tommi says they are not for sale.
+NICK | ANDRE | Andre’s photo of Nick came out empty. Nick wants a refund.
+NICK | THE MYSTERIOUS ONE | Mortal enemies. One leaks every secret, the other wipes it clean.
+NICK | ALE | Nick sold Ale a PS5. The box was full of belts.
+NICK | MATTE | Nick sold Matte a plane ticket to Bali. It was for a bus.
+NICK | PIETRO | Nick offers a discount on safety. Pietro has never needed any.
+NICK | TOMMI | Nick’s genuine 1940s belt says made in 2019.
+ANDRE | THE MYSTERIOUS ONE | One flash, one face, one secret. The film must burn.
+ANDRE | ALE | Andre cropped the PS5 into the propaganda poster.
+ANDRE | MATTE | Andre used the flash during meditation.
+ANDRE | PIETRO | Pietro says no filter. Andre had already edited forty photos.
+ANDRE | TOMMI | Andre’s drone filmed the living room parade.
+THE MYSTERIOUS ONE | ALE | Someone at SS80 never washes the dishes. Ale has a suspect.
+THE MYSTERIOUS ONE | MATTE | Matte can see who you really are. That is a privacy problem.
+THE MYSTERIOUS ONE | PIETRO | Pietro touched everything with mozzarella hands. Bring the sanitizer.
+THE MYSTERIOUS ONE | TOMMI | Some stains on history need a stronger spray.
+ALE | MATTE | Religion is the opium of the people. Matte asked where to buy some.
+ALE | PIETRO | Pietro played with no pause and no save. On Ale’s PS5.
+ALE | TOMMI | History already had this fight. Ale knows how it ended.
+MATTE | PIETRO | Same face, same DNA, same favorite topic. Nobody lets the other finish.
+MATTE | TOMMI | Matte told Tommi to let go of the past. Tommi reached for the helmet.
+PIETRO | TOMMI | Pietro wants no armor. Tommi has some to spare, and a long story about it.
+--- END TABLE ---
+8. Arenas
+--- TABLE ---
+ | Fly | SS80 (Santa Sofia 80)
+What it is (DECIDED) | The local bar where the group always meets. It is inside a gallery. The logo is a gecko and the owner is Albanian. | The house of Ale and Juan, where the group usually gathers.
+Layout (DEFAULT) | Gallery behind the windows, bar counter with bottles in the middle, stools and small tables in front, gecko logo as a big green neon sign. | One wide arena: balcony with the city at night on the left, living room with sofa and TV in the middle, kitchen on the right. Blue light, warm orange light, white light.
+Moving details (DEFAULT) | The neon gecko blinks on heavy hits. A small gecko walks along the wall. The owner dries glasses and shakes their head at every K.O. | Penny sleeps on the sofa when Alle is not fighting. The TV shows the current match. One framed photo has Juan’s face scratched out.
+Width (DEFAULT) | 960 px | 1280 px
+Real look (OPEN) | From the photos. Until then, follow the layout above. | From the photos. Until then, follow the layout above.
+--- END TABLE ---
+The balcony, living room and kitchen of SS80 are DECIDED. The view follows the two fighters, who can never be more than 540 px apart.
+9. Music and sound
+All tunes must be original compositions on simple arcade synths, with a lead sound that resembles a voice but does not sing (DECIDED). The songs below are only a reference for speed and mood. Do not copy their melodies, chords in sequence, lyrics or recordings.
+--- TABLE ---
+Where it plays | Reference for the mood | Speed | Character of the new tune
+Intro page | Hotel Lobby (Quavo and Takeoff) | 128 BPM | Big and confident, dark plucked synth, heavy bass
+Character selection | Stir Fry (Migos) | 91 BPM | Bouncy and playful, claps, short funky notes
+Arena Fly | Options (NSG, Tion Wayne) | 102 BPM | Afrobeats party, warm bass, light percussion
+Arena SS80 | Money Trees (Kendrick Lamar, Jay Rock) | 72 BPM | Late night, slow and dreamy, fast hi-hats
+Versus screen (extra) | Potato Salad (A$AP Rocky, Tyler, the Creator) | 87 BPM | Ten seconds of relaxed swagger
+Winner screen (extra) | ZEZE (Kodak Black, Travis Scott, Offset) | 98 BPM | Sunny and tropical, short loop
+Credits (extra) | Relationship (Young Thug, Future) | free | Sweet and melodic
+--- END TABLE ---
+The four places and the list of songs are DECIDED. Which song goes where, the speeds and the three extra places are DEFAULT.
+10. What exists already
+There is a working prototype made in Godot 4.7 (file yap-fighter-v2.zip) with two stand-in fighters, Zip and Moose, one arena called The Rooftop, the menus, the computer opponent, and the stats, blocking and stamina rules of section 5. Using it as a starting point is optional. It differs from this file in these points:
+Cross blocks and Circle throws. Here Cross throws, Circle is the heavy attack and Triangle is the super.
+Holding the attack button charges it. Here charging is removed and replaced by the super.
+It has no heavy attack, no super bar, no boosts, no personal supers, no versus screen and only one arena.
+Every throwable costs 26 stamina and flies at chest height. Here each one has its own cost and path.
+How the numbers were tested: a copy of the prototype with these stats, the heavy attack and the super bar played 2,340 rounds, computer against computer. Every fighter won between 46% and 54%. The most uneven pair was Andre against Gabri, 69 to 31. The paths and special effects were simplified: all throwables flew at chest height, alternating objects used their average, and supers with several hits counted as one hit. Real matches will need small corrections.
+11. Still open
+--- TABLE ---
+ | Missing | Until then
+1 | Photos of the ten fighters and of Penny | Stand-in fighters and a simple dog
+2 | Photos of Fly and of the rooms of SS80 | The layouts in section 8
+3 | ALLE and ALE look almost the same on the screen. A nickname for one of them would help | Keep both names, with very different colors
+--- END TABLE ---
+12. Final check for the builder
+All ten fighters can be selected, and each shows its name, title, description and stats. THE MYSTERIOUS ONE has no title.
+Each fighter has a personal heavy attack look, throwable and super, and shouts the right line for the throwable and for the super.
+All 45 pairs show their own quote, in both orders.
+All actions work on two PS5 controllers and on the keyboard, for both players.
+No picture shows Nazi symbols or a salute, and Alle’s super weapon is clearly a worm.
+No tune copies a melody from the reference songs.

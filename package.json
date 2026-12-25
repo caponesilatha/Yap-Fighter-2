@@ -1,0 +1,20 @@
+{
+  "name": "yap-fighter-2",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Yap Fighter — 2D CPS-2 pixel-art street fighting game with 10 fighters, 2 arenas, Character Gym, and Playground",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host",
+    "assets": "python3 scripts/build_assets.py"
+  },
+  "dependencies": {
+    "phaser": "^3.88.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7"
+  }
+}
