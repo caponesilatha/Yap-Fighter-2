@@ -4,11 +4,27 @@
   "private": false,
   "description": "Yap Fighter — 2D CPS-2 pixel-art street fighting game with 10 fighters, 2 arenas, Character Gym, and Playground",
   "type": "module",
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite --host",
     "build": "tsc && vite build",
     "preview": "vite preview --host",
-    "assets": "python3 scripts/build_assets.py"
+    "assets": "python3 scripts/build_assets.py",
+    "build:exe": "npm run build && npx electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.yapfighter.arcade",
+    "productName": "Yap Fighter",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": "portable"
+    }
   },
   "dependencies": {
     "phaser": "^3.88.2"

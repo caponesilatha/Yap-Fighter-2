@@ -1,22 +1,31 @@
 # YAP FIGHTER
 
+> **Play directly in your browser (no install):** https://caponesilatha.github.io/Yap-Fighter-2/
+
 A 2D **CPS-2 / SNK Neo Geo pixel-art fighting game** built with **Phaser 3 + TypeScript + Vite**, following the 11-step AI fighting game pipeline (concept mockups → pixel-art arenas → character sheets & portraits → **Character Gym** per-frame box editor → **Playground** stat tuner → full per-frame box combat engine) and implementing the complete **Yap Fighter v8** specification.
 
-## Quick Start (Windows / macOS / Linux)
+## Ways to Play
 
+### 1. Play Online in Chrome / Edge (Recommended — Zero Setup)
+Open **https://caponesilatha.github.io/Yap-Fighter-2/**, plug in **1 or 2 PS5 DualSense controllers** (or use keyboard), and play immediately.
+
+### 2. Double-Click Launcher on Windows (`PLAY.bat`)
+Download the repository (or `git clone`), then double-click **`PLAY.bat`** — it handles setup automatically and launches the game in your browser.
+
+### 3. Build a Standalone Windows `.exe` (Optional)
+```bash
+npm install
+npm install --save-dev electron electron-builder
+npm run build:exe
+```
+This outputs a portable `Yap Fighter.exe` inside `release/` (no browser or Node.js required on the target PC).
+
+### 4. Developer Mode (Local Hot-Reload)
 ```bash
 git clone https://github.com/caponesilatha/Yap-Fighter-2.git
 cd Yap-Fighter-2
 npm install
 npm run dev
-```
-
-Open the local URL printed by Vite (default `http://localhost:5173`) in Chrome or Edge. Plug in **1 or 2 PS5 DualSense controllers** (USB or Bluetooth) and press any button — they are detected automatically via the Web Gamepad API!
-
-For a standalone static build:
-```bash
-npm run build
-npm run preview
 ```
 
 ## Features Included (Yap Fighter v8 Spec)
