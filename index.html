@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YAP FIGHTER — 2D Pixel-Art Arcade Fighter</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23111827'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='900' font-size='15' fill='%23facc15'%3EYF%3C/text%3E%3C/svg%3E" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #090c14;
+      color: #f1f5f9;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      overflow-x: hidden;
+    }
+    #app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    #top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 16px;
+      background: #101624;
+      border-bottom: 2px solid #f59e0b;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      font-size: 14px;
+      color: #fde047;
+    }
+    .brand-tag {
+      font-size: 11px;
+      padding: 2px 6px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #94a3b8;
+      border-radius: 3px;
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-btn {
+      background: #182236;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+    .nav-btn:hover { background: #24324d; border-color: #64748b; }
+    .nav-btn.active {
+      background: #ea580c;
+      color: #fff;
+      border-color: #fdba74;
+    }
+    #main-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      gap: 10px;
+    }
+    #game-mount {
+      width: 100%;
+      max-width: min(1280px, calc((100vh - 108px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border: 2px solid #334155;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.7);
+      position: relative;
+      overflow: hidden;
+    }
+    #game-mount canvas {
+      width: 100% !important;
+      height: 100% !important;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      display: block;
+    }
+    #tool-mount {
+      width: 100%;
+      max-width: 1280px;
+      display: none;
+    }
+    #footer-strip {
+      width: 100%;
+      max-width: 1280px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: #94a3b8;
+      background: #101624;
+      border: 1px solid #1e293b;
+      padding: 8px 12px;
+      border-radius: 4px;
+    }
+    #footer-strip strong { color: #fde047; }
+    #gamepad-badge {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+  </style>
+  <script type="module" crossorigin src="./assets/index-8AQBN4BL.js"></script>
+</head>
+<body>
+  <div id="app-shell">
+    <header id="top-nav">
+      <div class="brand">
+        <span>YAP FIGHTER</span>
+        <span class="brand-tag">CPS-2 PIXEL ENGINE &bull; 640&times;360</span>
+      </div>
+      <div class="nav-tabs">
+        <button id="tab-game" class="nav-btn active" type="button">PLAY GAME</button>
+        <button id="tab-gym" class="nav-btn" type="button">CHARACTER GYM</button>
+        <button id="tab-playground" class="nav-btn" type="button">PLAYGROUND</button>
+        <button id="btn-hitboxes" class="nav-btn" type="button">HITBOXES: OFF</button>
+        <button id="btn-mute" class="nav-btn" type="button">AUDIO: ON</button>
+      </div>
+    </header>
+
+    <main id="main-stage">
+      <div id="game-mount"></div>
+      <div id="tool-mount"></div>
+
+      <div id="footer-strip">
+        <div>
+          <strong>P1:</strong> WASD Move &bull; F Normal &bull; T Heavy &bull; H Throw &bull; R Super &bull; G Block
+          &nbsp;|&nbsp;
+          <strong>P2:</strong> Arrows Move &bull; I Normal &bull; U Heavy &bull; P Throw &bull; L Super &bull; O Block
+          &nbsp;|&nbsp;
+          <strong>Height:</strong> Hold Up=High, Down=Low
+        </div>
+        <div id="gamepad-badge">PS5 Gamepads: Waiting (plug in &amp; press any button)</div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
